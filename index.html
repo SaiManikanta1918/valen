@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Valentine?</title>
+    <style>
+      body {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffe6eb, #ffd6e0);
+        overflow: hidden;
+      }
+
+      .container {
+        text-align: center;
+        position: relative;
+      }
+
+      h1 {
+        margin-bottom: 40px;
+      }
+
+      button {
+        padding: 12px 24px;
+        font-size: 18px;
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+      }
+
+      #yes {
+        background-color: #ff4d6d;
+        color: white;
+        margin-right: 20px;
+      }
+
+      #no {
+        background-color: #ccc;
+        position: absolute;
+        transition: left 0.2s ease, top 0.2s ease;
+      }
+
+      /* Cry emoji */
+      .cry {
+        position: absolute;
+        font-size: 24px;
+        pointer-events: none;
+        animation: floatAway 3s ease-out forwards;
+      }
+
+      @keyframes floatAway {
+        0% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--x), var(--y)) scale(0.5);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Hey Cloud, Will you be my Valentine? ❤️</h1>
+      <button id="yes" onclick="alert('Yay! 💖')">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <script>
+      const noButton = document.getElementById("no");
+      const container = document.querySelector(".container");
+
+      function spawnCryEmojis(x, y) {
+        for (let i = 0; i < 6; i++) {
+          const cry = document.createElement("div");
+          cry.className = "cry";
+          cry.textContent = "😭";
+
+          cry.style.left = x + "px";
+          cry.style.top = y + "px";
+
+          cry.style.setProperty("--x", `${(Math.random() - 0.5) * 120}px`);
+          cry.style.setProperty("--y", `${-Math.random() * 120}px`);
+
+          document.body.appendChild(cry);
+
+          setTimeout(() => cry.remove(), 1200);
+        }
+      }
+
+      function moveNoButton(event) {
+        const rect = container.getBoundingClientRect();
+
+        const maxX = rect.width - noButton.offsetWidth;
+        const maxY = rect.height - noButton.offsetHeight;
+
+        noButton.style.left = Math.random() * maxX + "px";
+        noButton.style.top = Math.random() * maxY + "px";
+
+        const x = event.clientX || event.touches[0].clientX;
+        const y = event.clientY || event.touches[0].clientY;
+
+        spawnCryEmojis(x, y);
+      }
+
+      noButton.addEventListener("mouseover", moveNoButton);
+      noButton.addEventListener("touchstart", moveNoButton);
+    </script>
+  </body>
+</html>
+
