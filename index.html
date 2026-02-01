@@ -12,11 +12,13 @@
         font-family: Arial, sans-serif;
         background: linear-gradient(135deg, #ffe6eb, #ffd6e0);
         overflow: hidden;
+        margin: 0;
       }
 
       .container {
         text-align: center;
         position: relative;
+        display: none; /* hidden until correct name is entered */
       }
 
       h1 {
@@ -71,9 +73,20 @@
     </div>
 
     <script>
-      const noButton = document.getElementById("no");
       const container = document.querySelector(".container");
+      const noButton = document.getElementById("no");
 
+      // Ask for name on page load
+      function askName() {
+        const name = prompt("Enter your name to see the page:");
+        if (name && ["rithika", "Rithika", "Rithu", "rithu"].includes(name.toLowerCase()) ) {
+          container.style.display = "block"; // show page
+        } else {
+          alert("Sorry, this page is only for special one!");
+        }
+      }
+
+      // Cry emoji function
       function spawnCryEmojis(x, y) {
         for (let i = 0; i < 6; i++) {
           const cry = document.createElement("div");
@@ -92,6 +105,7 @@
         }
       }
 
+      // Move No button
       function moveNoButton(event) {
         const rect = container.getBoundingClientRect();
 
@@ -109,7 +123,9 @@
 
       noButton.addEventListener("mouseover", moveNoButton);
       noButton.addEventListener("touchstart", moveNoButton);
+
+      // Call askName on page load
+      window.onload = askName;
     </script>
   </body>
 </html>
-
